@@ -1,0 +1,107 @@
+/* NextCheck design tokens v2.0 "Warm & caring".
+   Intent: a trusted health companion for a tired new mother: warm, calm, one clear next step per screen.
+   Deep teal for actions and the next-test hero, soft peach for family and baby moments, warm sand background.
+   Fonts: Plus Jakarta Sans (display), DM Sans (body), with Noto Sans Devanagari and Telugu as fallbacks.
+   Spacing: 4/8/12/16/24/32 (+48 for screen ends). Token names are unchanged from v1.0, so components follow. */
+
+:root {
+  /* Foundations */
+  --teal-900: #0b4a48; --teal-700: #0f5e5c; --teal-500: #1a7f7a; --teal-100: #dcefec; --teal-50: #eef7f5;
+  --peach-700: #7a3e1d; --peach-500: #f0a47c; --peach-200: #fad7c3; --peach-50: #fdf3ec;
+  --primary: var(--teal-700);
+  --secondary: var(--peach-500);
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #c2410c;
+
+  /* Semantic surfaces and text */
+  --bg: #f7f3ee;            /* warm sand */
+  --surface: #ffffff;
+  --surface-sunk: #efe9e1;
+  --ink: #13302f;
+  --ink-muted: #4f6563;     /* 6.1:1 on --bg: passes AA for body text */
+  --line: #e6e1da;
+
+  /* Roles used by components */
+  --brand: var(--teal-700);
+  --brand-strong: var(--teal-900);
+  --brand-soft: var(--teal-100);
+  --on-brand: #ffffff;
+  --accent: var(--peach-700);     /* helper and baby moments */
+  --accent-soft: var(--peach-50);
+  --accent-line: var(--peach-200);
+  --hero-from: var(--teal-700); --hero-to: var(--teal-500); --on-hero: #ffffff;
+
+  /* Test status: always paired with a word */
+  --st-upcoming-ink: #0f5e5c;  --st-upcoming-bg: #dcefec;
+  --st-due-ink: #7a3e1d;       --st-due-bg: #fad7c3;
+  --st-overdue-ink: #9a3412;   --st-overdue-bg: #fde3d6;
+  --st-done-ink: #15803d;      --st-done-bg: #dcf3e3;
+  --st-paused-ink: #4f6563;    --st-paused-bg: #efe9e1;
+
+  /* Type */
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-body: "DM Sans", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Sans", system-ui, sans-serif;
+  --fs-xs: 0.8125rem;  /* 13px labels */
+  --fs-sm: 0.9375rem;  /* 15px secondary */
+  --fs-md: 1.0625rem;  /* 17px body */
+  --fs-lg: 1.1875rem;  /* 19px card titles */
+  --fs-xl: 1.625rem;   /* 26px screen titles */
+  --fs-2xl: 2.25rem;   /* 36px the one big date */
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+
+  /* Space */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  /* Shape and depth: soft and rounded */
+  --r-sm: 14px;        /* buttons, inputs */
+  --r-md: 22px;        /* cards */
+  --r-lg: 26px;        /* hero */
+  --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(19,48,47,.06), 0 8px 24px rgba(19,48,47,.08);
+  --shadow-hero: 0 14px 30px rgba(15,94,92,.28);
+  --shadow-btn: 0 6px 16px rgba(15,94,92,.25);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--teal-500);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --m-fast: 120ms;
+  --m-screen: 220ms;
+
+  /* Layout */
+  --app-max: 480px;
+  --tap: 52px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1b1a; --surface: #172726; --surface-sunk: #1e302f; --ink: #eef5f3; --ink-muted: #a9bcb9; --line: #2a3d3b;
+    --brand: #5cc2b9; --brand-strong: #7fd3cb; --brand-soft: #1d3b39; --on-brand: #0b2423;
+    --accent: #f6c3a4; --accent-soft: #2e231c; --accent-line: #4a3326;
+    --hero-from: #0f5e5c; --hero-to: #14706b; --on-hero: #ffffff;
+    --st-upcoming-ink: #8fdcd3; --st-upcoming-bg: #1d3b39;
+    --st-due-ink: #f6c3a4; --st-due-bg: #43291b;
+    --st-overdue-ink: #f8b08f; --st-overdue-bg: #46220f;
+    --st-done-ink: #86dca5; --st-done-bg: #14321f;
+    --st-paused-ink: #a9bcb9; --st-paused-bg: #1e302f;
+    --shadow-card: 0 0 0 1px var(--line);
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1b1a; --surface: #172726; --surface-sunk: #1e302f; --ink: #eef5f3; --ink-muted: #a9bcb9; --line: #2a3d3b;
+  --brand: #5cc2b9; --brand-strong: #7fd3cb; --brand-soft: #1d3b39; --on-brand: #0b2423;
+  --accent: #f6c3a4; --accent-soft: #2e231c; --accent-line: #4a3326;
+  --hero-from: #0f5e5c; --hero-to: #14706b; --on-hero: #ffffff;
+  --st-upcoming-ink: #8fdcd3; --st-upcoming-bg: #1d3b39;
+  --st-due-ink: #f6c3a4; --st-due-bg: #43291b;
+  --st-overdue-ink: #f8b08f; --st-overdue-bg: #46220f;
+  --st-done-ink: #86dca5; --st-done-bg: #14321f;
+  --st-paused-ink: #a9bcb9; --st-paused-bg: #1e302f;
+  --shadow-card: 0 0 0 1px var(--line);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand);
+  color-scheme: dark;
+}
